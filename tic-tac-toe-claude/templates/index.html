@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe vs AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Tic-Tac-Toe</h1>
+        <p class="subtitle">vs Supervised Learning Agent</p>
+
+        <!-- Screen 1: Choose side -->
+        <div id="choose-screen" class="screen active">
+            <p class="prompt">Choose your side:</p>
+            <div class="choice-buttons">
+                <button class="btn btn-x" onclick="startGame('X')">Play as X</button>
+                <button class="btn btn-o" onclick="startGame('O')">Play as O</button>
+            </div>
+            <p class="hint">X always goes first</p>
+        </div>
+
+        <!-- Screen 2: Game board -->
+        <div id="game-screen" class="screen">
+            <div id="status-bar" class="status-bar">Your turn</div>
+
+            <div class="board" id="board">
+                <div class="cell" data-index="0" onclick="handleCellClick(0)"></div>
+                <div class="cell" data-index="1" onclick="handleCellClick(1)"></div>
+                <div class="cell" data-index="2" onclick="handleCellClick(2)"></div>
+                <div class="cell" data-index="3" onclick="handleCellClick(3)"></div>
+                <div class="cell" data-index="4" onclick="handleCellClick(4)"></div>
+                <div class="cell" data-index="5" onclick="handleCellClick(5)"></div>
+                <div class="cell" data-index="6" onclick="handleCellClick(6)"></div>
+                <div class="cell" data-index="7" onclick="handleCellClick(7)"></div>
+                <div class="cell" data-index="8" onclick="handleCellClick(8)"></div>
+            </div>
+
+            <button class="btn btn-reset" onclick="resetGame()">New Game</button>
+        </div>
+
+        <!-- Overlay: Game result -->
+        <div id="result-overlay" class="overlay">
+            <div class="result-card">
+                <div id="result-icon" class="result-icon"></div>
+                <h2 id="result-text" class="result-text"></h2>
+                <button class="btn btn-play-again" onclick="resetGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
